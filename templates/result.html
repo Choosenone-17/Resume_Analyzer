@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Results</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="container fade-in">
+
+<h1 class="text-center">📊 Dashboard</h1>
+
+<div class="row">
+<div class="col-md-4">
+<div class="card text-center">
+<h3>Match Score</h3>
+<h1>{{data.score}}%</h1>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card text-center">
+<h3>Role</h3>
+<h2>{{data.role}}</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card text-center">
+<h3>Contact</h3>
+<p>{{data.email}}</p>
+<p>{{data.phone}}</p>
+</div>
+</div>
+</div>
+
+<div class="card mt-4">
+<h3>Skills</h3>
+{% for s in data.skills %}
+<span class="skill">{{s}}</span>
+{% endfor %}
+</div>
+
+<div class="card mt-4">
+<h3>Missing Skills</h3>
+{% for g in data.gap %}
+<span class="skill missing">{{g}}</span>
+{% endfor %}
+</div>
+
+<div class="card mt-4">
+<canvas id="chart"></canvas>
+</div>
+
+<script>
+new Chart(document.getElementById('chart'), {
+ type: 'doughnut',
+ data: {
+  labels: ['Match','Remaining'],
+  datasets: [{
+    data: [{{data.score}}, 100-{{data.score}}]
+  }]
+ }
+});
+</script>
+
+<br>
+<a href="/" class="btn btn-custom">⬅ Back</a>
+
+</div>
+</body>
+</html>
